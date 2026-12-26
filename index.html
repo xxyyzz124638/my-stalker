@@ -12,24 +12,34 @@
             padding: 20px;
             line-height: 1.6;
             color: #333;
+            -webkit-tap-highlight-color: transparent;
         }
         h1, h2, h3 {
             color: #2c3e50;
         }
         p {
             margin-bottom: 1.5em;
+            user-select: text;
         }
         .content {
             background: #f8f9fa;
             padding: 20px;
             border-radius: 8px;
             overflow: hidden;
+            user-select: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
         }
         .content img {
             width: 100%;
             height: auto;
             margin: 0 -20px;
             display: block;
+            user-select: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
         }
         .footer {
             margin-top: 40px;
@@ -37,11 +47,56 @@
             border-top: 1px solid #dee2e6;
             font-size: 0.9em;
             color: #666;
+            user-select: text;
+        }
+        /* Copyright overlay */
+        #copy-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            z-index: 9999;
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+        #copy-overlay .message {
+            background: #e74c3c;
+            color: white;
+            padding: 20px 40px;
+            border-radius: 8px;
+            font-family: "Segoe UI", Arial, sans-serif;
+            font-size: 1.2em;
+            text-align: center;
+            max-width: 80%;
+        }
+        #copy-overlay .message p {
+            margin: 0;
+        }
+        #copy-overlay .message btn {
+            display: block;
+            margin: 20px auto 0;
+            padding: 10px 20px;
+            background: #f1c40f;
+            color: #000;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1em;
         }
     </style>
 </head>
 <body>
-    <div class="content">
+    <div id="copy-overlay">
+        <div class="message">
+            <p>This content is protected and intended for viewing only.</p>
+            <p>Copying, redistribution, or screenshoting is prohibited.</p>
+            <button onclick="document.getElementById('copy-overlay').style.display='none'">Understood</button>
+        </div>
+    </div>
+    <div class="content" oncopy="event.preventDefault(); document.getElementById('copy-overlay').style.display='flex';" oncut="event.preventDefault(); document.getElementById('copy-overlay').style.display='flex';" onpaste="event.preventDefault(); document.getElementById('copy-overlay').style.display='flex';">
         <p><strong>As many already know, I have been falsely accused and slandered by Serena Najjar (@seren4n on Instagram). Bay Area/San Jose, please be wary if engaging. I am sharing my story of stalking and extortion that I experienced from this individual around March 2025.</strong> This is something I've been dealing with in silence for nearly two years now. I want the constant questioning to come to a full stop and I want the people I love to be safe from the harm this individual has caused indefinitely.</p>
 
         <p>Finding ways to deal with someone who's been stalking me in-person and online, who has extorted me for their own financial gain, as well as spreading slander and defamation, has been challenging to navigate which has prevented me from speaking outwardly about this for the longest time and in fear of violent retaliation, consequential especially to those around me.</p>
@@ -90,5 +145,15 @@
     <div class="footer">
         <p>Content hosted as a public GitHub Pages site. Original PDF content regarding personal allegations.</p>
     </div>
+    <script>
+        // Initially hide the overlay
+        document.getElementById('copy-overlay').style.display = 'none';
+        // Close overlay on ESC key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                document.getElementById('copy-overlay').style.display = 'none';
+            }
+        });
+    </script>
 </body>
 </html>
