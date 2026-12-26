@@ -30,11 +30,16 @@
             -webkit-user-select: none;
             -moz-user-select: none;
             -ms-user-select: none;
+            text-align: center;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
         }
         .content img {
-            width: 100%;
+            width: calc(20% - 10px);
             height: auto;
-            margin: 0 -20px;
+            margin: 5px;
             display: block;
             user-select: none;
             -webkit-user-select: none;
@@ -88,7 +93,7 @@
         }
     </style>
 </head>
-<body>
+<body oncontextmenu="event.preventDefault(); return false;">
     <div id="copy-overlay">
         <div class="message">
             <p>This content is protected and intended for viewing only.</p>
